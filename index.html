@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8G Grimoire</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* 🌌 BACKGROUND */
+.bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee');
+  background-size: cover;
+  background-position: center;
+  z-index: -5;
+}
+
+/* ✨ AURA */
+.bg::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #00ffff33, transparent 70%);
+}
+
+/* ⭐ BINTANG */
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: url('https://www.transparenttextures.com/patterns/stardust.png');
+  opacity: 0.4;
+  animation: moveStars 120s linear infinite;
+  z-index: -4;
+}
+
+@keyframes moveStars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1000px); }
+}
+
+/* 🔮 TITLE */
+h1 {
+  margin-top: 15px;
+  font-size: 20px;
+  color: #d8aaff;
+  text-shadow: 0 0 20px #a855f7;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #a855f7; }
+  to { text-shadow: 0 0 25px #ff00ff; }
+}
+
+/* ✨ SUBTITLE */
+.subtitle {
+  font-size: 12px;
+  color: #ccc;
+  margin-top: -5px;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  opacity: 0;
+  animation: fadeUp 1.5s forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 📱 GRID */
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 10px;
+}
+
+/* 🧾 CARD */
+.card {
+  background: rgba(0,0,0,0.5);
+  padding: 10px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  font-size: 11px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeCard 0.6s ease forwards;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #a855f7;
+}
+
+@keyframes fadeCard {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🔮 POPUP */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background: #120020;
+  padding: 15px;
+  border-radius: 12px;
+  width: 85%;
+  max-width: 260px;
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.7); }
+  to { transform: scale(1); }
+}
+
+button {
+  margin-top: 10px;
+  padding: 8px;
+  border: none;
+  background: #a855f7;
+  color: white;
+  border-radius: 8px;
+}
+
+/* ✨ PARTICLE */
+.particle {
+  position: fixed;
+  width: 3px;
+  height: 3px;
+  background: #fff;
+  border-radius: 50%;
+  animation: floatUp 1s forwards;
+}
+
+@keyframes floatUp {
+  to { opacity: 0; transform: translateY(-30px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="stars"></div>
+
+<h1>🔮 8G Grimoire 🔮</h1>
+<p class="subtitle">The Book of Students</p>
+
+<div class="container" id="list"></div>
+
+<div class="popup" id="popup">
+  <div class="popup-content" id="popupContent"></div>
+</div>
+
+<!-- 🔊 SOUND -->
+<audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-magic-sparkle-870.mp3"></audio>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/16/audio_12c6b817ec.mp3">
+</audio>
+
+<script>
+const students = [
+"Adit Andhika Septiawan","Agny Mai Amirat","Alikha Zifara Maharani","Alman Almaulana Putra",
+"Annisa Rania Putri","Arya Ghaussan Ghaillan","Asyifa Eka Faradilla","Ayu Rahmawati",
+"Azzahra Nurfiqriyah","Edelweis Alfatihah Nurislami","Fadly Syahbani","Fajar Agya Ilham",
+"Fathimah Az-Zahra Irawan","Frans Jerrykho Nababan","Gepin Azka","Giovano Putra Firizqi",
+"Ilham Putra Maulana","Jaka Aditya Putra","Kelvin Nugraha","Khairul Rizal",
+"Laisya Zakiyatul Muna","Lusy Gustin Adiyansyah","Meysa Azizah",
+"Muhamad Daffa Khalihur Rahman","Muhamad Faeyza Anwar","Muhamad Rafka Pratama",
+"Muhamad Revan Maulana","Naa'imah Qothrunnadaa","Nayla Almira Pahradia",
+"Nur Cinta Oktaviany","Putri Aira Sofwana Ulya","Repan Muhammad Repando",
+"Revino Faiq Syauki","Rima Silviana","Rina Rahayu","Selvina Anggraeni",
+"Syaakira Kireinisa","Yusbikha Faqih Saputra","Zhilvya Dwina A-Zahra","Zikra Achyar Nurlafi"
+];
+
+const list = document.getElementById("list");
+const popup = document.getElementById("popup");
+const content = document.getElementById("popupContent");
+const sound = document.getElementById("clickSound");
+const music = document.getElementById("bgMusic");
+
+/* 🎵 AUTO PLAY */
+document.body.addEventListener("click", () => {
+  music.volume = 0.5;
+  music.play().catch(()=>{});
+}, { once: true });
+
+students.forEach((name, i) => {
+  const div = document.createElement("div");
+  div.className = "card";
+  div.style.animationDelay = i * 0.05 + "s";
+  div.innerText = "📖 " + name;
+  div.onclick = () => {
+    sound.play();
+    showProfile(name);
+  };
+  list.appendChild(div);
+});
+
+function showProfile(name) {
+  popup.style.display = "flex";
+  content.innerHTML = `
+    <h3>${name}</h3>
+    <p>🌙 Umur: 13-14</p>
+    <button onclick="closePopup()">Tutup</button>
+  `;
+}
+
+function closePopup() {
+  popup.style.display = "none";
+}
+
+/* ✨ PARTICLE */
+document.addEventListener("click", e => {
+  for (let i = 0; i < 5; i++) {
+    const p = document.createElement("div");
+    p.className = "particle";
+    p.style.left = e.clientX + "px";
+    p.style.top = e.clientY + "px";
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1000);
+  }
+});
+</script>
+
+</body>
+</html>
