@@ -15,15 +15,19 @@ body {
 }
 
 /* 🌌 BACKGROUND */
-.bg {
+  .bg {
   position: fixed;
+  inset: 0;
+  background: url('https://i.imgur.com/8Km9tLL.jpg') center/cover no-repeat;
+  z-index: -5;
+  }
+  .bg::after {
+  content: "";
+  position: absolute;
   width: 100%;
   height: 100%;
-  background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee');
-  background-size: cover;
-  background-position: center;
-  z-index: -5;
-}
+  background: radial-gradient(circle, #00ffff33, transparent 70%);
+  }
 
 /* ✨ AURA */
 .bg::after {
@@ -37,17 +41,16 @@ body {
 /* ⭐ BINTANG */
 .stars {
   position: fixed;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background: url('https://www.transparenttextures.com/patterns/stardust.png');
-  opacity: 0.4;
-  animation: moveStars 120s linear infinite;
+  opacity: 0.5;
+  animation: moveStars 150s linear infinite;
   z-index: -4;
 }
 
 @keyframes moveStars {
   from { transform: translateY(0); }
-  to { transform: translateY(-1000px); }
+  to { transform: translateY(-1200px); }
 }
 
 /* 🔮 TITLE */
@@ -166,7 +169,7 @@ button {
 </head>
 
 <body>
-
+  
 <div class="bg"></div>
 <div class="stars"></div>
 
